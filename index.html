@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wardline | Hospital Analytics</title>
+<link rel="stylesheet" href="styles.css">
+<script src="analytics.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+<div class="brand"><span class="mark">+</span><span>Wardline<small>Hospital intelligence</small></span></div>
+<div class="nav-label">WORKSPACE</div>
+<nav><a class="active" href="#overview">◫ &nbsp; Overview</a><a href="#patients">↗ &nbsp; Patient activity</a><a href="#finance">₹ &nbsp; Financial reports</a><a href="#records">▤ &nbsp; Data records</a></nav>
+<div class="side-bottom"><div class="dot"></div> Aggregate data only<br><small>No personal patient records</small></div>
+</aside>
+<main id="overview">
+<header><div><div class="eyebrow">HOSPITAL OPERATIONS</div><h1>Performance overview</h1><p>Monitor activity, finances and capacity in one place.</p></div><div class="header-actions"><button id="print" class="secondary">Print report</button><button id="upload" class="primary">＋ Import CSV</button><input id="file" type="file" accept=".csv,text/csv" hidden></div></header>
+<section class="toolbar" aria-label="Report filters"><div><span class="status"><i></i><span id="source">Demo dataset</span></span><span id="record-count" class="muted"></span></div><div class="dates"><label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label><button class="secondary" id="reset">Reset</button></div></section>
+<p id="message" role="status" aria-live="polite"></p>
+<section class="kpis" aria-label="Key indicators">
+<article><div>OPD consultations <span>↗</span></div><strong id="opd">—</strong><small>Visits in selected period</small></article>
+<article><div>IPD admissions <span>＋</span></div><strong id="ipd">—</strong><small>Admissions in selected period</small></article>
+<article><div>Total revenue <span>₹</span></div><strong id="revenue">—</strong><small>All reporting departments</small></article>
+<article><div>Avg. bed occupancy <span>▥</span></div><strong id="occ">—</strong><small>Occupied bed-days / available bed-days</small></article>
+</section>
+<section class="split">
+<article class="panel" id="patients"><div class="panel-top"><div><h2>Patient activity</h2><p>Daily OPD consultations and IPD admissions</p></div><div class="legend"><span><i></i>OPD</span><span><i></i>IPD</span></div></div><div id="activity" class="chart" role="img" aria-label="Patient activity chart"></div></article>
+<article class="panel"><h2>Revenue by department</h2><p>Share of recorded revenue</p><div id="departments" class="bars"></div><div class="total-row"><span>Total revenue</span><strong id="total">—</strong></div></article>
+</section>
+<section class="split lower">
+<article class="panel" id="finance"><h2>Financial summary</h2><p>For the selected reporting period</p><div class="stat"><span>Gross revenue</span><strong id="gross">—</strong></div><div class="stat"><span>Operating expenses</span><strong id="expenses">—</strong></div><div class="stat net"><span>Revenue less recorded expenses</span><strong id="net">—</strong></div><p class="foot">Not a complete accounting statement.</p></article>
+<article class="panel"><h2>Capacity &amp; throughput</h2><p>Based on daily aggregate records</p><div class="stat"><span>IPD discharges</span><strong id="discharges">—</strong></div><div class="stat"><span>Laboratory tests</span><strong id="tests">—</strong></div><div class="stat"><span>Latest reported beds occupied</span><strong id="beds">—</strong></div></article>
+</section>
+<section class="panel records" id="records"><div class="panel-top"><div><h2>Daily records</h2><p>Review the underlying data for this report.</p></div><div class="header-actions"><button id="template" class="secondary">CSV template</button><button id="entry" class="secondary">＋ Daily entry</button><button id="export" class="primary">Export CSV</button></div></div>
+<div class="table-scroll"><table><thead><tr><th>Date</th><th>OPD</th><th>IPD</th><th>Discharges</th><th>Occupied beds</th><th>Lab tests</th><th>Revenue</th><th>Expenses</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer>Wardline · Aggregate reporting prototype · Data remains in this browser session.</footer>
+</main>
+<dialog id="entry-dialog"><form id="entry-form"><div class="panel-top"><div><h2>Daily aggregate entry</h2><p>Enter totals only. An existing date will be replaced.</p></div><button type="button" id="cancel" aria-label="Close">×</button></div><div id="entry-fields"></div><p id="entry-error" role="alert"></p><button type="submit" class="primary">Save record</button></form></dialog>
+</body></html>
